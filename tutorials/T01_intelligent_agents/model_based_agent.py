@@ -30,7 +30,17 @@ class ModelBasedVacuumAgent:
         #       after sucking, and return "Suck".
         # TODO: if both squares are known to be "Clean", return "NoOp".
         # TODO: otherwise move to the other square.
-        raise NotImplementedError("Complete ModelBasedVacuumAgent.act")
+        if status == "Dirty":
+            self.state[location] = "Clean"
+            return "Suck"
+
+        if self.state["A"] == "Clean" and self.state["B"] == "Clean":
+            return "NoOp"
+
+        if location == "A":
+            return "Right"
+        else:
+            return "Left"
 
 
 if __name__ == "__main__":
